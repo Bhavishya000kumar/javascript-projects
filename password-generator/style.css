@@ -1,0 +1,353 @@
+/* ============================================
+   style.css - Password Generator Styles
+   Author: Bhavishya
+   ============================================ */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+/* --- CSS Reset & Base --- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- CSS Variables (Design Tokens) --- */
+:root {
+  /* Colors */
+  --bg-page:        #0f1117;
+  --bg-card:        #1a1d27;
+  --bg-input:       #12141d;
+  --border-color:   #2a2d3a;
+  --accent:         #5b8dee;
+  --accent-hover:   #4a7bde;
+  --text-primary:   #e4e6f0;
+  --text-secondary: #8a8fa8;
+  --text-muted:     #555870;
+
+  /* Strength Colors */
+  --strength-weak:   #e05c5c;
+  --strength-medium: #e0a85c;
+  --strength-strong: #5cb85c;
+
+  /* Spacing */
+  --gap-sm:  0.5rem;
+  --gap-md:  1rem;
+  --gap-lg:  1.5rem;
+  --gap-xl:  2rem;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+}
+
+/* --- Body & Page Layout --- */
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--gap-lg);
+  line-height: 1.6;
+}
+
+/* --- Main Card Container --- */
+.container {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 460px;
+  padding: var(--gap-xl);
+}
+
+/* --- App Header --- */
+.app-header {
+  margin-bottom: var(--gap-xl);
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: var(--gap-lg);
+}
+
+.app-header h1 {
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* --- Password Output Section --- */
+.output-section {
+  margin-bottom: var(--gap-xl);
+}
+
+.password-display {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.75rem 1rem;
+  min-height: 52px;
+}
+
+/* The generated password text */
+#password-output {
+  flex: 1;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  word-break: break-all;
+  letter-spacing: 0.03em;
+}
+
+/* Copy Button */
+.copy-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 0.78rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s;
+}
+
+.copy-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.copy-btn.copied {
+  border-color: var(--strength-strong);
+  color: var(--strength-strong);
+}
+
+/* --- Strength Indicator --- */
+.strength-bar-wrapper {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-sm);
+  margin-top: 0.6rem;
+}
+
+.strength-bars {
+  display: flex;
+  gap: 5px;
+  flex: 1;
+}
+
+/* Individual strength bar segment */
+.bar {
+  display: block;
+  height: 4px;
+  flex: 1;
+  border-radius: 2px;
+  background-color: var(--border-color);
+  transition: background-color 0.2s;
+}
+
+/* Strength label text */
+.strength-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  min-width: 50px;
+  text-align: right;
+  font-weight: 500;
+}
+
+/* --- Options Section --- */
+.options-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-lg);
+}
+
+/* Generic option group wrapper */
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap-sm);
+}
+
+/* --- Length Slider Group --- */
+.option-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* The length number shown next to the label */
+.length-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Range input styling */
+.length-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-color);
+  outline: none;
+  cursor: pointer;
+}
+
+/* Slider thumb - WebKit (Chrome, Safari) */
+.length-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-card);
+}
+
+/* Slider thumb - Firefox */
+.length-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  cursor: pointer;
+  border: 2px solid var(--bg-card);
+}
+
+/* Min/Max labels under the slider */
+.slider-range-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  padding: 0 2px;
+}
+
+/* --- Checkbox Group --- */
+.checkbox-group {
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0;
+}
+
+/* Each checkbox row */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: background-color 0.1s;
+  position: relative;
+}
+
+.checkbox-label:hover {
+  background-color: rgba(91, 141, 238, 0.05);
+}
+
+/* Hide the default checkbox */
+.checkbox-label input[type="checkbox"] {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Custom checkbox box */
+.checkmark {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-color);
+  border-radius: 3px;
+  background-color: var(--bg-input);
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+/* Checked state: fill the box */
+.checkbox-label input[type="checkbox"]:checked + .checkmark {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Checkmark tick mark using pseudo element */
+.checkbox-label input[type="checkbox"]:checked + .checkmark::after {
+  content: '';
+  display: block;
+  position: absolute;
+  left: 3px;
+  top: 0px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #fff;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+/* --- Generate Button --- */
+.generate-btn {
+  background-color: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.8rem 1rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  letter-spacing: 0.01em;
+  transition: background-color 0.15s;
+}
+
+.generate-btn:hover {
+  background-color: var(--accent-hover);
+}
+
+.generate-btn:active {
+  background-color: #3a6bce;
+}
+
+/* --- Responsive: Narrow screens --- */
+@media (max-width: 500px) {
+  body {
+    align-items: flex-start;
+    padding: var(--gap-md);
+  }
+
+  .container {
+    padding: var(--gap-lg);
+    border-radius: var(--radius-md);
+  }
+
+  .app-header h1 {
+    font-size: 1.2rem;
+  }
+}

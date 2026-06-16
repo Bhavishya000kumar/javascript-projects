@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- SEO Meta Tags -->
+    <title>Digital Clock | 01-Digital-Clock</title>
+    <meta
+      name="description"
+      content="A premium real-time digital clock built with HTML, CSS and Vanilla JavaScript. Features a modern glassmorphism design with live date and time updates."
+    />
+    <meta name="author" content="Bhavishya" />
+    <meta name="keywords" content="digital clock, javascript, html, css, glassmorphism, real-time clock" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+
+    <!-- ===== Animated Background Orbs ===== -->
+    <div class="bg-orbs" aria-hidden="true">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+
+    <!-- ===== Main Clock Card ===== -->
+    <main class="clock-wrapper" id="main-content">
+
+      <!-- App Header / Badge -->
+      <div class="badge" id="app-badge">
+        <span class="badge-dot"></span>
+        Live
+      </div>
+
+      <!-- Clock Card -->
+      <div class="clock-card" id="clock-card" role="region" aria-label="Digital Clock">
+
+        <!-- Clock Title -->
+        <h1 class="clock-title">Digital Clock</h1>
+
+        <!-- ===== Time Display ===== -->
+        <div class="time-display" id="time-display" aria-live="polite" aria-atomic="true">
+
+          <!-- Hours Block -->
+          <div class="time-block" id="hours-block">
+            <span class="time-value" id="hours">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+
+          <!-- Separator -->
+          <div class="separator" aria-hidden="true">
+            <span class="colon" id="colon-1">:</span>
+          </div>
+
+          <!-- Minutes Block -->
+          <div class="time-block" id="minutes-block">
+            <span class="time-value" id="minutes">00</span>
+            <span class="time-label">Minutes</span>
+          </div>
+
+          <!-- Separator -->
+          <div class="separator" aria-hidden="true">
+            <span class="colon" id="colon-2">:</span>
+          </div>
+
+          <!-- Seconds Block -->
+          <div class="time-block" id="seconds-block">
+            <span class="time-value" id="seconds">00</span>
+            <span class="time-label">Seconds</span>
+          </div>
+
+        </div>
+
+        <!-- AM / PM Badge -->
+        <div class="ampm-badge" id="ampm-badge">AM</div>
+
+        <!-- Divider -->
+        <div class="divider" aria-hidden="true"></div>
+
+        <!-- ===== Date Display ===== -->
+        <div class="date-display" id="date-display" aria-live="polite" aria-label="Current date">
+          <span class="date-icon" aria-hidden="true">📅</span>
+          <span class="date-text" id="date-text">Monday, January 01, 2025</span>
+        </div>
+
+        <!-- Timezone -->
+        <div class="timezone" id="timezone-display">
+          <span class="timezone-icon" aria-hidden="true">🌐</span>
+          <span class="timezone-text" id="timezone-text">Loading timezone...</span>
+        </div>
+
+      </div>
+      <!-- end .clock-card -->
+
+      <!-- Footer Credits -->
+      <footer class="footer" id="footer">
+        <p>Built with <span class="heart" aria-label="love">❤️</span> using Vanilla JS &nbsp;·&nbsp; 01-Digital-Clock</p>
+      </footer>
+
+    </main>
+    <!-- end .clock-wrapper -->
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+  </body>
+</html>

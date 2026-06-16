@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="A simple password generator that creates secure passwords with customizable options." />
+    <title>Password Generator</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+
+    <main class="container">
+
+      <header class="app-header">
+        <h1>Password Generator</h1>
+        <p class="subtitle">Create a secure password with the options below.</p>
+      </header>
+
+      <!-- Password Output Section -->
+      <section class="output-section" aria-label="Generated password">
+        <div class="password-display">
+          <span id="password-output" aria-live="polite" aria-label="Generated password">Click generate to create a password</span>
+          <button id="copy-btn" class="copy-btn" title="Copy to clipboard" aria-label="Copy password">
+            Copy
+          </button>
+        </div>
+
+        <!-- Strength Indicator -->
+        <div class="strength-bar-wrapper" aria-label="Password strength indicator">
+          <div class="strength-bars">
+            <span class="bar" id="bar-1"></span>
+            <span class="bar" id="bar-2"></span>
+            <span class="bar" id="bar-3"></span>
+          </div>
+          <span class="strength-label" id="strength-label">--</span>
+        </div>
+      </section>
+
+      <!-- Options Section -->
+      <section class="options-section" aria-label="Password options">
+
+        <!-- Length Slider -->
+        <div class="option-group length-group">
+          <label for="length-slider" class="option-label">
+            Password Length
+            <span id="length-value" class="length-value">16</span>
+          </label>
+          <input
+            type="range"
+            id="length-slider"
+            class="length-slider"
+            min="8"
+            max="32"
+            value="16"
+            aria-label="Password length"
+          />
+          <div class="slider-range-labels">
+            <span>8</span>
+            <span>32</span>
+          </div>
+        </div>
+
+        <!-- Character Type Checkboxes -->
+        <div class="option-group checkbox-group">
+
+          <label class="checkbox-label" for="uppercase">
+            <input type="checkbox" id="uppercase" checked />
+            <span class="checkmark"></span>
+            Uppercase Letters (A–Z)
+          </label>
+
+          <label class="checkbox-label" for="lowercase">
+            <input type="checkbox" id="lowercase" checked />
+            <span class="checkmark"></span>
+            Lowercase Letters (a–z)
+          </label>
+
+          <label class="checkbox-label" for="numbers">
+            <input type="checkbox" id="numbers" checked />
+            <span class="checkmark"></span>
+            Numbers (0–9)
+          </label>
+
+          <label class="checkbox-label" for="symbols">
+            <input type="checkbox" id="symbols" />
+            <span class="checkmark"></span>
+            Symbols (!@#$%...)
+          </label>
+
+        </div>
+
+        <!-- Generate Button -->
+        <button id="generate-btn" class="generate-btn">Generate Password</button>
+
+      </section>
+
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

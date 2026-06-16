@@ -1,0 +1,475 @@
+/* =========================================================
+   01-Digital-Clock — style.css
+   Premium Glassmorphism Dark Theme Digital Clock
+   ========================================================= */
+
+/* ---------------------------------------------------------
+   1. CSS CUSTOM PROPERTIES (Design Tokens)
+   --------------------------------------------------------- */
+:root {
+  /* Color Palette */
+  --color-bg-start:        #0a0a1a;
+  --color-bg-end:          #0f0f2e;
+  --color-orb-1:           #6c63ff;
+  --color-orb-2:           #00c9ff;
+  --color-orb-3:           #ff6bcb;
+
+  /* Glass Card */
+  --glass-bg:              rgba(255, 255, 255, 0.04);
+  --glass-border:          rgba(255, 255, 255, 0.10);
+  --glass-blur:            24px;
+  --glass-shadow:          0 32px 80px rgba(0, 0, 0, 0.55),
+                           0 0 0 1px rgba(255, 255, 255, 0.06);
+
+  /* Time Block */
+  --block-bg:              rgba(255, 255, 255, 0.06);
+  --block-border:          rgba(255, 255, 255, 0.10);
+  --block-shadow:          0 8px 24px rgba(0, 0, 0, 0.4);
+
+  /* Accent Gradients */
+  --gradient-primary:      linear-gradient(135deg, #6c63ff, #00c9ff);
+  --gradient-glow:         linear-gradient(135deg, #6c63ff80, #00c9ff80);
+
+  /* Text */
+  --text-primary:          #ffffff;
+  --text-secondary:        rgba(255, 255, 255, 0.55);
+  --text-muted:            rgba(255, 255, 255, 0.30);
+
+  /* Typography */
+  --font-display:          'Share Tech Mono', monospace;
+  --font-body:             'Outfit', sans-serif;
+
+  /* Sizing */
+  --card-width:            min(90vw, 580px);
+  --radius-card:           28px;
+  --radius-block:          16px;
+
+  /* Transitions */
+  --transition-fast:       0.15s ease;
+  --transition-smooth:     0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ---------------------------------------------------------
+   2. CSS RESET & BASE
+   --------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(135deg, var(--color-bg-start), var(--color-bg-end));
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------------------------------------------------------
+   3. ANIMATED BACKGROUND ORBS
+   --------------------------------------------------------- */
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: floatOrb 12s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 420px;
+  height: 420px;
+  background: var(--color-orb-1);
+  top: -120px;
+  left: -120px;
+  animation-delay: 0s;
+  animation-duration: 14s;
+}
+
+.orb-2 {
+  width: 360px;
+  height: 360px;
+  background: var(--color-orb-2);
+  bottom: -100px;
+  right: -80px;
+  animation-delay: -4s;
+  animation-duration: 16s;
+}
+
+.orb-3 {
+  width: 280px;
+  height: 280px;
+  background: var(--color-orb-3);
+  bottom: 40%;
+  left: 50%;
+  transform: translateX(-50%);
+  animation-delay: -8s;
+  animation-duration: 18s;
+}
+
+@keyframes floatOrb {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, 30px) scale(1.08); }
+  100% { transform: translate(-20px, -40px) scale(0.95); }
+}
+
+/* Fix orb-3 to account for its centering transform */
+.orb-3 {
+  animation: floatOrb3 18s ease-in-out infinite alternate;
+}
+@keyframes floatOrb3 {
+  0%   { transform: translateX(-50%) translate(0, 0) scale(1); }
+  50%  { transform: translateX(-50%) translate(30px, -40px) scale(1.08); }
+  100% { transform: translateX(-50%) translate(-30px, 40px) scale(0.94); }
+}
+
+/* ---------------------------------------------------------
+   4. CLOCK WRAPPER
+   --------------------------------------------------------- */
+.clock-wrapper {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 16px;
+}
+
+/* ---------------------------------------------------------
+   5. LIVE BADGE
+   --------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 16px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+/* Pulsing green dot */
+.badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px #22c55e;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;   transform: scale(1);    box-shadow: 0 0 8px #22c55e; }
+  50%       { opacity: 0.6; transform: scale(1.25); box-shadow: 0 0 16px #22c55e; }
+}
+
+/* ---------------------------------------------------------
+   6. CLOCK CARD (Glassmorphism)
+   --------------------------------------------------------- */
+.clock-card {
+  width: var(--card-width);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-card);
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  box-shadow: var(--glass-shadow);
+  padding: 44px 36px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  animation: cardEntrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------------------------------------------------
+   7. CLOCK TITLE
+   --------------------------------------------------------- */
+.clock-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------------------------------------------------------
+   8. TIME DISPLAY (Hours : Minutes : Seconds)
+   --------------------------------------------------------- */
+.time-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Individual time block (H, M, S) */
+.time-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: var(--block-bg);
+  border: 1px solid var(--block-border);
+  border-radius: var(--radius-block);
+  padding: 20px 18px 14px;
+  min-width: 100px;
+  box-shadow: var(--block-shadow);
+  transition: transform var(--transition-smooth),
+              box-shadow var(--transition-smooth);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Subtle top glow line on each block */
+.time-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: var(--gradient-primary);
+  opacity: 0.6;
+  border-radius: 0 0 4px 4px;
+}
+
+.time-block:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5),
+              0 0 30px rgba(108, 99, 255, 0.2);
+}
+
+/* The big number */
+.time-value {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 7vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: transform var(--transition-fast);
+  /* Prevent layout shifts when numbers change */
+  min-width: 2ch;
+  text-align: center;
+}
+
+/* Tick animation — added by JS each second */
+.time-value.tick {
+  animation: tickAnim 0.12s ease-out;
+}
+
+@keyframes tickAnim {
+  0%   { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* Label underneath each number (Hours / Minutes / Seconds) */
+.time-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Colon separator */
+.separator {
+  display: flex;
+  align-items: center;
+  padding-bottom: 22px; /* visual offset to align with numbers */
+}
+
+.colon {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--text-muted);
+  line-height: 1;
+  animation: blinkColon 1s step-start infinite;
+  display: inline-block;
+}
+
+@keyframes blinkColon {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.2; }
+}
+
+/* ---------------------------------------------------------
+   9. AM / PM BADGE
+   --------------------------------------------------------- */
+.ampm-badge {
+  padding: 5px 18px;
+  background: var(--gradient-primary);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #fff;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.45);
+  transition: opacity var(--transition-fast);
+}
+
+/* ---------------------------------------------------------
+   10. DIVIDER
+   --------------------------------------------------------- */
+.divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.12) 70%,
+    transparent
+  );
+}
+
+/* ---------------------------------------------------------
+   11. DATE DISPLAY
+   --------------------------------------------------------- */
+.date-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  letter-spacing: 0.03em;
+}
+
+.date-icon {
+  font-size: 1.1rem;
+}
+
+.date-text {
+  font-weight: 500;
+}
+
+/* ---------------------------------------------------------
+   12. TIMEZONE ROW
+   --------------------------------------------------------- */
+.timezone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+.timezone-icon {
+  font-size: 0.9rem;
+}
+
+/* ---------------------------------------------------------
+   13. FOOTER
+   --------------------------------------------------------- */
+.footer {
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.footer .heart {
+  font-size: 0.85rem;
+}
+
+/* ---------------------------------------------------------
+   14. RESPONSIVE DESIGN
+   --------------------------------------------------------- */
+
+/* Tablets and smaller */
+@media (max-width: 600px) {
+  .clock-card {
+    padding: 32px 20px 28px;
+    gap: 20px;
+  }
+
+  .time-block {
+    min-width: 76px;
+    padding: 16px 12px 12px;
+  }
+
+  .time-display {
+    gap: 6px;
+  }
+
+  .time-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.1em;
+  }
+
+  .date-display {
+    flex-direction: column;
+    gap: 4px;
+    text-align: center;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 380px) {
+  .time-block {
+    min-width: 64px;
+    padding: 14px 10px 10px;
+    border-radius: 12px;
+  }
+
+  .separator {
+    padding-bottom: 18px;
+  }
+}
+
+/* ---------------------------------------------------------
+   15. ACCESSIBILITY — Reduce Motion
+   --------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
